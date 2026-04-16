@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Detector</title>
+</head>
+<body>
+    <h1>Emotion Detection Application</h1>
+    <label for="textToAnalyze">Enter text to analyze:</label>
+    <input type="text" id="textToAnalyze" name="textToAnalyze">
+    <button type="button" onclick="analyzeEmotion()">Analyze</button>
+    <p id="system_response"></p>
+
+    <script>
+        function analyzeEmotion() {
+            const text = document.getElementById("textToAnalyze").value;
+            const output = document.getElementById("system_response");
+
+            fetch(`/emotionDetector?textToAnalyze=${encodeURIComponent(text)}`)
+                .then((response) => response.text())
+                .then((data) => {
+                    output.innerText = data;
+                })
+                .catch(() => {
+                    output.innerText = "Something went wrong. Please try again.";
+                });
+        }
+    </script>
+</body>
+</html>
